@@ -9,7 +9,7 @@ Reviewed October 8, 2026, Asia/Singapore. This is an assessment and proposed wor
 
 SmartFlow has a substantial simulation and research-workflow foundation. Its current gap is establishing a defensible connection between the selected real Tagum sites, reviewed observations, a credible baseline model, and comparative planning results. More interface pages alone cannot establish that connection.
 
-The root `FINAL_SIGURO_CHAPTER1_AND_2.docx.pdf` is byte-for-byte identical to the revised manuscript already in `docs/research_sources/`. Both have 74 pages, 5,103,869 bytes, and SHA-256 `662779c2c50c78b3aadf9cdb8664fe5636ed2c3270ef5206e36c906fab57a7c6`. The new root copy therefore adds no manuscript changes relative to the archived revised draft. It still provides the six objectives against which the current implementation should be assessed.
+The two revised manuscript copies examined for this review were byte-for-byte identical. The 74-page draft in the team's research archive provides the six objectives assessed here. See the [manuscript source records](../../PROJECT_HISTORY_AND_MIGRATION.md#9-manuscript-source-records) for the source hash.
 
 There are two distinct tasks: finish the evidence needed for the research objectives, and revise the manuscript to describe the architecture and limitations actually implemented. Restoring obsolete SUMO dependencies would conflict with the project's approved native-engine direction.
 
@@ -166,7 +166,7 @@ Page numbers below are one-based PDF positions, including the cover.
 | Medium | References, pages 71-74; related citations on page 4 | Audit internal citation alignment. Reference [19] is an IoT traffic paper despite its use for DNSC RDE; [16] does not identify the claimed CHED source. [6], [20] and [32] repeat the same Kodama reference; [7] and [21] use the same arXiv identifier with different author/title entries. Verify against originals before correcting or making claims about authenticity. |
 | Medium | Testing/security/maintenance sections | Report actual dated evidence and unresolved checks. Referencing ISO practices is not evidence of certification. Reconcile local web operation, one process-local compute workload, backups and recovery with the actual deployment plan. |
 
-Prepare these changes in a new manuscript revision. Do not overwrite the retained original/revised manuscript PDFs or rewrite the historical appendices to conceal their wording.
+Prepare these changes in a new manuscript revision and retain the earlier versions in the research archive.
 
 ## Documentation consistency and structure
 

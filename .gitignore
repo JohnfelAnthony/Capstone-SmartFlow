@@ -1,5 +1,10 @@
 # Temporary / scratch directories
 tmp/
+/.claude/
+/.impeccable/
+/.tmp-road-editor-verification/
+/output/
+/ss/
 
 # Logs
 logs
@@ -15,6 +20,8 @@ dist
 dist-ssr
 *.local
 .env
+.env.*
+!.env.example
 .venv
 venv
 __pycache__/
@@ -26,10 +33,14 @@ data/smartflow.db
 data/smartflow.db-wal
 data/smartflow.db-shm
 data/smartflow.db.artifacts/
+/data/native-verification.db*
+/data/cleanup-backup-*/
 data/backups/
 data/models/
 data/generated/
 assets/generated/
+/docs/research_sources/
+/FINAL_SIGURO_CHAPTER1_AND_2.docx.pdf
 
 # Editor directories and files
 .vscode/*
