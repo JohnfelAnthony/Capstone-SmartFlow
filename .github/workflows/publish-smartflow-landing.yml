@@ -1,0 +1,42 @@
+name: Publish SmartFlow landing page
+
+on:
+  push:
+    branches: [codex/landing-site]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: smartflow-landing-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/configure-pages@v5
+      - name: Fetch and verify the public download files
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://github.com/${GITHUB_REPOSITORY}/releases/download/landing-assets-0.2.4-dev"
+          mkdir -p landing/downloads
+          cd landing/downloads
+          curl --fail --silent --show-error --location --retry 3 --output SmartFlow-Setup-0.2.4-dev.exe "$base/SmartFlow-Setup-0.2.4-dev.exe"
+          curl --fail --silent --show-error --location --retry 3 --output Smartaflow_DemoVideo.mp4 "$base/Smartaflow_DemoVideo.mp4"
+          sha256sum --check <<'CHECKSUMS'
+          2bce9cde2d7e3ef47cd826252d489a84034df539eb07e6f1be801348437b6cfc  SmartFlow-Setup-0.2.4-dev.exe
+          11437c97e1dc19de1b1fec1a12d6aa0546df8ec67e0430f25d4cc24214637696  Smartaflow_DemoVideo.mp4
+          CHECKSUMS
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: landing
+      - uses: actions/deploy-pages@v4
+        id: deployment

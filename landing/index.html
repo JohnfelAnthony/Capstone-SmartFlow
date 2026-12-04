@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121110">
+  <meta name="description" content="SmartFlow is a Windows traffic simulator for studying road closures and proposed signal controls at two junctions in Tagum City.">
+  <title>SmartFlow Desktop · Traffic simulation for Tagum City</title>
+  <link rel="icon" href="assets/smartflow.svg">
+  <link rel="preload" href="assets/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/chivo-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/site-a.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#simulation" aria-label="SmartFlow home">
+        <img src="assets/smartflow.svg" width="32" height="32" alt="">
+        <span>SmartFlow</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#modules">Modules</a>
+        <a href="#demo">Demo</a>
+        <a href="#guides">Guides</a>
+      </nav>
+      <a class="button hairline-button header-download" href="#download">Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ====== HERO & UNBOXED LIVE SIMULATION ====== -->
+    <section class="hero" id="simulation" aria-labelledby="hero-title">
+      <div class="canvas-stage" aria-hidden="false">
+        <picture id="route-still" class="route-still">
+          <source media="(max-width: 580px)" srcset="assets/site-a-open-mobile.webp">
+          <img src="assets/site-a-open.webp" width="740" height="460"
+            alt="Top-down map of Tagum City Public Market showing Dalisay Gante Road intersecting Capitol Circumferential Road.">
+        </picture>
+        <canvas id="route-map" role="img"
+          aria-label="Live Tagum City Site A traffic simulation around Tagum Public Market showing multi-class vehicles, intersection signals, and detour paths."
+          aria-describedby="route-message" hidden></canvas>
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <h1 id="hero-title">Tagum Traffic,<br><em>Re-Routed</em><br>&amp; Timed.</h1>
+          <p class="hero-sub">SmartFlow Desktop simulates road closures and proposed signal timing at two intersections in Tagum City.</p>
+          <div class="hero-actions">
+            <a class="button cream-button" href="#download">
+              <span class="windows-icon" aria-hidden="true"></span>
+              <span>Download for Windows</span>
+            </a>
+            <button class="button hairline-button" type="button" id="hero-closure-cta">Simulate road closure</button>
+          </div>
+          <p class="hero-meta">Windows 11 x64 · v0.2.4-dev · Scenario-based (uncalibrated)</p>
+          <a class="hero-preview" href="#modules">
+            <img src="assets/simulation.webp" width="1440" height="940" alt="SmartFlow Desktop dashboard showing the Site A traffic simulation">
+            <span><strong>Inside SmartFlow Desktop</strong><small>Explore the application screenshots</small></span>
+          </a>
+        </div>
+
+        <div class="hero-overlay-hud">
+          <div class="telemetry-rail" id="route-message" aria-live="polite" aria-atomic="true">
+            <div class="telemetry-item">
+              <span class="telemetry-label">Corridor state</span>
+              <strong id="road-status">Road open</strong>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">Active route</span>
+              <strong id="route-summary">Direct route · 550&nbsp;m</strong>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label" id="signal-mode-label">RL signal timing</span>
+              <strong id="signal-phase-text">N–S Green · 16&nbsp;s</strong>
+            </div>
+          </div>
+
+          <p class="route-caption" id="route-description">Live vehicles streaming through Capitol Circumferential × Dalisay Gante junction.</p>
+
+          <div class="horizon-controls" id="map-actions" hidden>
+            <button class="button control-pill" type="button" id="road-toggle"
+              title="Close both directions on the west section of Capitol Circumferential Road">Close Rd</button>
+            <button class="button control-pill" type="button" id="signal-toggle" aria-pressed="true"
+              title="Switch between adaptive RL signal timing and a fixed-time signal cycle">RL Signal: On</button>
+            <button class="button control-pill" type="button" id="route-motion" aria-pressed="false">Pause Flow</button>
+            <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+          </div>
+        </div>
+      </div>
+
+      <a class="fold-cue shell" href="#modules">
+        <span class="cue-text">Inside the application — Scenarios · Replay · RL Training · Compare Runs</span>
+        <span class="cue-arrow" aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="shell section-split">
+        <div class="section-header">
+          <h2 id="about-title">Study a traffic decision before changing the road</h2>
+        </div>
+        <div class="section-copy">
+          <p>Closing a road can move queues to neighboring streets. Changes to a signal can also help one approach while delaying another. SmartFlow gives researchers a repeatable way to explore those trade-offs at the Public Market and CitiHardware junctions.</p>
+          <p>Set up a traffic scenario, preview detours, and compare fixed-time and learned signal controls using the same demand. Students, faculty, and traffic-planning reviewers can examine simulated wait times, queues, and throughput.</p>
+          <a class="text-link" href="#study-sites">View the Tagum study sites</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section modules-section" id="modules" aria-labelledby="modules-title">
+      <div class="shell">
+        <div class="section-header">
+          <h2 id="modules-title">Explore the desktop workspaces</h2>
+          <p>Select a module to see an actual screenshot and how it fits into a traffic study.</p>
+        </div>
+
+        <div class="module-stage">
+          <div class="module-index" role="group" aria-label="SmartFlow desktop modules">
+            <button class="module-tab" type="button" aria-pressed="false"
+              data-screen="assets/scenarios.webp"
+              data-title="Scenario setup"
+              data-desc="Select Site A or Site B, pick 16-minute midday field-count demand or synthetic presets, and define directional closures or contraflow responses.">
+              <span class="tab-num">01</span>
+              <span class="tab-body">
+                <strong>Scenario setup</strong>
+                <small>Traffic presets, directional closures &amp; signal plans</small>
+              </span>
+            </button>
+
+            <button class="module-tab active" type="button" aria-pressed="true"
+              data-screen="assets/simulation.webp"
+              data-title="Live simulation"
+              data-desc="Run or replay scenarios on a Canvas 2D map with cars, motorcycles, tricycles, buses, trucks, and pedestrians reacting to phase shifts.">
+              <span class="tab-num">02</span>
+              <span class="tab-body">
+                <strong>Live simulation</strong>
+                <small>Multi-class 2D vehicle flow &amp; live telemetry</small>
+              </span>
+            </button>
+
+            <button class="module-tab" type="button" aria-pressed="false"
+              data-screen="assets/compare.webp"
+              data-title="Compare runs"
+              data-desc="Synchronize two compatible recordings side by side to compare waiting time, throughput, unfinished trips, and export PDF study reports.">
+              <span class="tab-num">03</span>
+              <span class="tab-body">
+                <strong>Compare runs</strong>
+                <small>Side-by-side playback &amp; PDF reports</small>
+              </span>
+            </button>
+
+            <button class="module-tab" type="button" aria-pressed="false"
+              data-screen="assets/routing.webp"
+              data-title="Route planner"
+              data-desc="Pick origin and destination nodes across side streets and main arteries to inspect travel-time detour changes under closures.">
+              <span class="tab-num">04</span>
+              <span class="tab-body">
+                <strong>Route planner</strong>
+                <small>Endpoints, travel-time paths &amp; detours</small>
+              </span>
+            </button>
+
+            <button class="module-tab" type="button" aria-pressed="false"
+              data-screen="assets/training.webp"
+              data-title="RL training"
+              data-desc="Train Q-learning, Deep Q-learning (DQL), or Proximal Policy Optimization (PPO) policies to schedule safe signal phases at a study junction.">
+              <span class="tab-num">05</span>
+              <span class="tab-body">
+                <strong>RL training</strong>
+                <small>QL, DQL &amp; PPO phase-service controllers</small>
+              </span>
+            </button>
+
+            <button class="module-tab" type="button" aria-pressed="false"
+              data-screen="assets/administration.webp"
+              data-title="Administration"
+              data-desc="Manage local operator accounts, inspect activity audit logs, adjust workspace preferences, and export backups.">
+              <span class="tab-num">06</span>
+              <span class="tab-body">
+                <strong>Administration</strong>
+                <small>Accounts, audit logs &amp; local backups</small>
+              </span>
+            </button>
+          </div>
+
+          <figure class="screen-stage">
+            <button class="screen-trigger" type="button" id="screen-open" aria-label="Inspect full-size Live simulation screenshot">
+              <img id="screen-image" src="assets/simulation.webp" width="1440" height="940" alt="SmartFlow Desktop — Live simulation workspace" decoding="async" loading="lazy">
+            </button>
+            <figcaption class="screen-meta">
+              <p id="screen-description" aria-live="polite">Run or replay scenarios on a Canvas 2D map with cars, motorcycles, tricycles, buses, trucks, and pedestrians reacting to phase shifts.</p>
+              <button class="button hairline-button compact-action" type="button" id="screen-expand">Inspect full size</button>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="role-gallery">
+          <figure>
+            <a href="assets/user-workspace.webp" aria-label="Open full-size User workspace screenshot"><img src="assets/user-workspace.webp" width="1600" height="900" alt="SmartFlow settings for a signed-in User, showing account preferences and the regular-user sidebar" loading="lazy" decoding="async"></a>
+            <figcaption><h3>User workspace</h3><p>Work with the experiment tools allowed by your role and manage your own account.</p></figcaption>
+          </figure>
+          <figure>
+            <a href="assets/admin-workspace.webp" aria-label="Open full-size Administrator workspace screenshot"><img src="assets/admin-workspace.webp" width="1600" height="900" alt="SmartFlow Role and Access Control screen showing administrator permissions and the administration sidebar" loading="lazy" decoding="async"></a>
+            <figcaption><h3>Administrator workspace</h3><p>Manage accounts and permissions, inspect audit records, and back up the local workspace.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="shell">
+        <div class="section-header">
+          <h2 id="demo-title">Watch the SmartFlow demo</h2>
+          <p>Follow a road closure from its first detour through live simulation, training and comparison. The demo also shows account emails and administration. It includes live account notifications from a newer development build. Runtime 9 minutes 28 seconds. English captions are available.</p>
+        </div>
+        <video class="demo-video" controls playsinline preload="none" poster="assets/demo-poster.webp" width="1920" height="1080" aria-label="SmartFlow capstone system demo">
+          <source src="downloads/Smartaflow_DemoVideo.mp4" type="video/mp4">
+          <track kind="captions" src="assets/demo-en.vtt" srclang="en" label="English">
+        </video>
+        <p class="media-link"><a class="text-link" href="downloads/Smartaflow_DemoVideo.mp4">Open the full demo video (MP4)</a></p>
+      </div>
+    </section>
+
+    <section class="section study-section" id="study-sites" aria-labelledby="sites-title">
+      <div class="shell">
+        <div class="section-header">
+          <h2 id="sites-title">Two study sites in Tagum City</h2>
+          <p>Both networks come from OpenStreetMap geometry paired with one 16-minute midday video count per junction, leaving signal placement and controller evaluation reproducible inside the lab.</p>
+        </div>
+
+        <div class="site-ledger">
+          <article class="site-entry">
+            <img class="site-photo" src="assets/tagum-site-a.webp" width="1280" height="960" loading="lazy" decoding="async"
+              alt="Vehicles crossing Capitol Circumferential Road and Dalisay Gante Road near Tagum Public Market">
+            <h3>Site A — Public Market junction</h3>
+            <p class="site-desc">Capitol Circumferential × Dalisay Gante Road, connected through all surrounding public market streets to test commercial detours when main approaches close.</p>
+            <dl class="site-specs">
+              <div><dt>Junctions</dt><dd>13 total · 1 simulated signal candidate</dd></div>
+              <div><dt>Restrictions</dt><dd>Shared-lane closure testing eligible</dd></div>
+              <div><dt>Demand basis</dt><dd>16-min video counts + assumed routes</dd></div>
+            </dl>
+          </article>
+
+          <article class="site-entry">
+            <img class="site-photo" src="assets/tagum-site-b.webp" width="1280" height="960" loading="lazy" decoding="async"
+              alt="Traffic on the National Highway beside CitiHardware at the Site B intersection in Tagum City">
+            <h3>Site B — CitiHardware highway junction</h3>
+            <p class="site-desc">National Highway intersecting Sobrecarey and Dao Streets with connecting residential side streets, modeling heavy-vehicle corridor restrictions and highway queuing.</p>
+            <dl class="site-specs">
+              <div><dt>Junctions</dt><dd>10 total · 1 simulated signal candidate</dd></div>
+              <div><dt>Restrictions</dt><dd>Buses &amp; trucks banned on Sobrecarey</dd></div>
+              <div><dt>Demand basis</dt><dd>16-min video counts + assumed routes</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <p class="method-notice">
+          <strong>Research boundary:</strong> Demand reflects observed peak video counts combined with equal-share routing assumptions. Neither street network nor simulation outputs have undergone field calibration or independent validation. The intersection images are enhanced views supplied by the capstone team.
+        </p>
+      </div>
+    </section>
+
+    <!-- ====== LOCAL INSTALLER & QUICK START ====== -->
+    <section class="section install-section" id="download" aria-labelledby="download-title">
+      <div class="shell install-grid">
+        <div class="install-lead">
+          <h2 id="download-title">Run SmartFlow locally on Windows 11</h2>
+          <p>Traffic simulation, recording, and controller training run locally. Download the Windows installer and start with a bundled Tagum City scenario.</p>
+          <div class="install-actions">
+            <a class="button cream-button" id="installer-link" href="downloads/SmartFlow-Setup-0.2.4-dev.exe" download>
+              <span class="windows-icon" aria-hidden="true"></span>
+              <span>Download installer</span>
+            </a>
+            <button class="button hairline-button" type="button" id="copy-link-btn">Copy desktop link</button>
+          </div>
+          <p class="dl-meta">Version 0.2.4-dev · 244&nbsp;MB · .exe · Unsigned development build</p>
+          <p class="copy-feedback" id="copy-feedback" aria-live="polite" hidden></p>
+          <h3 class="requirements-title">System requirements</h3>
+          <dl class="requirements-list">
+            <div><dt>Operating system</dt><dd>Windows 11, 64-bit (x64)</dd></div>
+            <div><dt>Hardware and storage</dt><dd>x64 PC and about 2 GB free for setup. Allow additional space for recordings, models, and backups.</dd></div>
+            <div><dt>Software</dt><dd>Microsoft Edge WebView2 Runtime, normally included with Windows 11. Setup requires no separate Python or Node.js installation.</dd></div>
+            <div><dt>Internet</dt><dd>Required to download the installer, send account email, and display optional online map tiles. Core simulations run offline.</dd></div>
+          </dl>
+        </div>
+
+        <div class="install-notes">
+          <h3>Install and open SmartFlow</h3>
+          <ol class="step-list">
+            <li>Download and open <strong>SmartFlow-Setup-0.2.4-dev.exe</strong>. Windows may show a SmartScreen warning because this build is unsigned. If your device policy permits, confirm that you downloaded it from this site before selecting <strong>More info</strong> and <strong>Run anyway</strong>.</li>
+            <li>Finish setup and open <strong>SmartFlow</strong> from the Windows Start menu.</li>
+            <li>On a new installation, set the local administrator password when prompted. On an existing installation, sign in with your existing SmartFlow account.</li>
+            <li>Open <strong>Scenarios</strong> to start a Site A or Site B run, or open <strong>Compare Runs</strong> to view bundled recordings.</li>
+          </ol>
+          <details class="offline-faq" id="troubleshooting">
+            <summary>Troubleshoot setup or sign-in</summary>
+            <p>For a blank window, check that the <a class="text-link" href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section">WebView2 Runtime</a> is installed. If another instance is open, return to it or close it before restarting. For missing verification or reset email, check the account address and Junk folder, then confirm that an administrator has configured email for this installation.</p>
+            <p>Use the <a class="text-link" href="#guides">user manual</a> for backup, update, and recovery steps.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section guides-section" id="guides" aria-labelledby="guides-title">
+      <div class="shell section-split">
+        <div class="section-header"><h2 id="guides-title">User manual and support</h2></div>
+        <div class="section-copy">
+          <p>Find installation and first-run instructions, a walkthrough of the traffic tools, and troubleshooting for accounts, recordings, and backups.</p>
+          <div class="resource-actions">
+            <a class="button cream-button" href="assets/SmartFlow_User_Manual.pdf">Open user manual (PDF)</a>
+            <a class="button hairline-button" href="#download">Installation guide</a>
+            <a class="button hairline-button" href="#troubleshooting">Troubleshooting</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section team-section" id="team" aria-labelledby="team-title">
+      <div class="shell section-split">
+        <div class="section-header"><h2 id="team-title">Development team</h2></div>
+        <div class="section-copy">
+          <p>BSIT 4D · Institute of Computing · Davao del Norte State College</p>
+          <ul class="team-list">
+            <li><strong>Johnfel Anthony Caredo</strong><span>Programmer · Implements and maintains the desktop application and simulation tools.</span></li>
+            <li><strong>Karen Solano</strong><span>Project Manager · Coordinates the schedule, deliverables, and submission.</span></li>
+            <li><strong>Prille Vincent Salibay</strong><span>System Analyst · Documents requirements, workflows, and system behavior.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#simulation" aria-label="SmartFlow home">
+          <img src="assets/smartflow.svg" width="28" height="28" alt="">
+          <span>SmartFlow</span>
+        </a>
+        <p>© 2026 SmartFlow Capstone Team · Davao del Norte State College</p>
+        <p><a class="text-link" href="https://github.com/JohnfelAnthony/Capstone-SmartFlow/issues">Report an issue or request support on GitHub</a></p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#about">About</a>
+        <a href="#demo">Demo</a>
+        <a href="#download">Download</a>
+        <a href="#guides">User manual</a>
+        <a href="#team">Team</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ====== FULL-SIZE SCREENSHOT LIGHTBOX ====== -->
+  <dialog class="screen-dialog" id="screen-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-bar">
+      <h3 id="dialog-title">Live simulation</h3>
+      <button class="button hairline-button compact-action" type="button" id="dialog-close">Close</button>
+    </div>
+    <img id="dialog-image" src="assets/simulation.webp" width="1440" height="940" alt="SmartFlow Desktop — Live simulation workspace">
+  </dialog>
+</body>
+</html>

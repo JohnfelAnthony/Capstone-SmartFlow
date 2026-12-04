@@ -1,0 +1,511 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.510
+SmartFlow is a desktop traffic simulator
+for two intersections in Tagum City.
+
+2
+00:00:05.510 --> 00:00:08.021
+What happens when one road closes?
+
+3
+00:00:08.021 --> 00:00:13.601
+Follow a detour, then see how researchers
+compare signal timing under the same
+
+4
+00:00:13.601 --> 00:00:14.787
+traffic demand.
+
+5
+00:00:18.000 --> 00:00:24.000
+Route Planner at the public market study
+site.
+
+6
+00:00:24.000 --> 00:00:30.000
+Choose the trip endpoints and inspect the
+original route.
+
+7
+00:00:30.000 --> 00:00:39.000
+Close one road direction along the trip.
+
+8
+00:00:39.000 --> 00:00:48.000
+SmartFlow finds a legal detour between the
+same endpoints.
+
+9
+00:00:48.000 --> 00:00:51.774
+Save the detour as a scenario and choose
+Peak traffic.
+
+10
+00:00:51.774 --> 00:00:55.952
+Each site uses vehicle counts from one
+sixteen-minute video.
+
+11
+00:00:55.952 --> 00:00:59.523
+Origins and destinations rely on route
+assumptions.
+
+12
+00:00:59.523 --> 00:01:03.229
+Watch the vehicles and pedestrians in the
+simulation.
+
+13
+00:01:03.229 --> 00:01:08.216
+These runs are scenario-based and have not
+been calibrated or validated.
+
+14
+00:01:09.000 --> 00:01:11.940
+Choose how traffic responds to the
+closure.
+
+15
+00:01:11.940 --> 00:01:15.992
+Sharing the opposite pavement is a
+hypothetical arrangement.
+
+16
+00:01:15.992 --> 00:01:21.219
+The adaptive detour option lets drivers
+avoid congestion as well as the closed
+
+17
+00:01:21.219 --> 00:01:21.676
+road.
+
+18
+00:01:21.676 --> 00:01:24.617
+Save the chosen response with the
+scenario.
+
+19
+00:01:25.433 --> 00:01:31.210
+Run the scenario and examine approach
+queues, performance and signal phases.
+
+20
+00:01:31.210 --> 00:01:34.321
+Pause to inspect the map and its layers.
+
+21
+00:01:34.321 --> 00:01:37.506
+Resume the same simulation, then stop it.
+
+22
+00:01:53.433 --> 00:01:56.524
+The second study site is near
+CitiHardware.
+
+23
+00:01:56.524 --> 00:02:02.086
+Edit its saved scenario, archive it to
+remove it from active runs, then restore
+
+24
+00:02:02.086 --> 00:02:04.696
+it and inspect its traffic settings.
+
+25
+00:02:10.567 --> 00:02:15.400
+A recording stores the selected
+controller, duration and random seed.
+
+26
+00:02:15.400 --> 00:02:19.690
+Start the recording and open its results
+in Runs and Reports.
+
+27
+00:02:20.900 --> 00:02:26.473
+Select a completed run, mark it as a
+favorite, and inspect its timeline and
+
+28
+00:02:26.473 --> 00:02:27.920
+input definitions.
+
+29
+00:02:27.920 --> 00:02:31.684
+Export the selected data as a spreadsheet
+or JSON.
+
+30
+00:02:31.684 --> 00:02:35.882
+Replay loads the recorded traffic back on
+the dashboard.
+
+31
+00:02:47.800 --> 00:02:49.863
+Routing finds an open path.
+
+32
+00:02:49.863 --> 00:02:54.986
+Reinforcement learning chooses signal
+phases at one selected junction.
+
+33
+00:02:54.986 --> 00:02:59.042
+SmartFlow supports Q-learning, deep
+Q-learning and PPO.
+
+34
+00:02:59.042 --> 00:03:04.591
+This short Q-learning job demonstrates the
+software workflow using synthetic
+
+35
+00:03:04.591 --> 00:03:05.231
+demand.
+
+36
+00:03:06.033 --> 00:03:10.883
+Select the three algorithms and use a
+separate scenario for evaluation.
+
+37
+00:03:10.883 --> 00:03:14.935
+The short workflow check runs training
+with small settings.
+
+38
+00:03:14.935 --> 00:03:17.924
+Review each algorithm in the completed
+job.
+
+39
+00:03:17.924 --> 00:03:22.907
+These results demonstrate execution and
+cannot establish which controller
+
+40
+00:03:22.907 --> 00:03:23.970
+performs best.
+
+41
+00:03:36.033 --> 00:03:40.259
+In the desktop model library, select a
+trusted model file.
+
+42
+00:03:40.259 --> 00:03:45.681
+SmartFlow checks the model contract before
+making the controller available.
+
+43
+00:03:51.733 --> 00:03:56.953
+Select a compatible controller and a
+separate evaluation scenario at the same
+
+44
+00:03:56.953 --> 00:03:57.680
+junction.
+
+45
+00:03:57.680 --> 00:04:02.636
+Review the seed and measurement interval,
+submit the job, and inspect its
+
+46
+00:04:02.636 --> 00:04:03.231
+result.
+
+47
+00:04:16.733 --> 00:04:19.585
+Resume training from a compatible model.
+
+48
+00:04:19.585 --> 00:04:24.269
+A short run shows the job moving through
+the worker and completing.
+
+49
+00:04:24.269 --> 00:04:26.781
+The job history retains the result.
+
+50
+00:04:41.733 --> 00:04:44.798
+Export the completed evaluation as JSON.
+
+51
+00:04:44.798 --> 00:04:50.561
+While another training job owns the
+simulation worker, the dashboard explains
+
+52
+00:04:50.561 --> 00:04:52.750
+why a live run cannot start.
+
+53
+00:04:52.750 --> 00:04:55.595
+Return to the active job and stop it.
+
+54
+00:05:12.033 --> 00:05:17.307
+Select a fixed-time baseline and a
+compatible recording using Q-learning.
+
+55
+00:05:17.307 --> 00:05:20.330
+The paired playback uses matching inputs.
+
+56
+00:05:20.330 --> 00:05:24.690
+Read waiting time alongside throughput and
+unfinished trips.
+
+57
+00:05:24.690 --> 00:05:27.221
+Export the PDF for the comparison.
+
+58
+00:05:27.221 --> 00:05:30.385
+These two starter recordings are
+synthetic.
+
+59
+00:05:35.033 --> 00:05:37.237
+A new user creates an account.
+
+60
+00:05:37.237 --> 00:05:41.781
+Here is the actual branded verification
+email received in Gmail.
+
+61
+00:05:41.781 --> 00:05:45.017
+Enter the single-use code within ten
+minutes.
+
+62
+00:05:45.017 --> 00:05:50.043
+When the installation requires approval,
+verification is followed by an
+
+63
+00:05:50.043 --> 00:05:51.765
+administrator decision.
+
+64
+00:05:52.567 --> 00:05:57.682
+Watch the notification count on Route
+Planner while another user verifies an
+
+65
+00:05:57.682 --> 00:05:58.207
+email.
+
+66
+00:05:58.207 --> 00:06:01.027
+The administrator stays on the same page.
+
+67
+00:06:01.027 --> 00:06:06.208
+Open the notice, mark it read and unread,
+then approve the waiting account in
+
+68
+00:06:06.208 --> 00:06:07.388
+User Management.
+
+69
+00:06:14.500 --> 00:06:19.691
+An administrator creates an account and
+SmartFlow sends temporary credentials.
+
+70
+00:06:19.691 --> 00:06:22.481
+This is the invitation received in Gmail.
+
+71
+00:06:22.481 --> 00:06:27.218
+On first sign-in the user must choose a
+new password before opening the
+
+72
+00:06:27.218 --> 00:06:27.997
+dashboard.
+
+73
+00:06:29.100 --> 00:06:33.774
+The user chooses Forgot password and
+enters the registered address.
+
+74
+00:06:33.774 --> 00:06:36.687
+Gmail receives the branded reset message.
+
+75
+00:06:36.687 --> 00:06:41.835
+After submitting the single-use code and a
+new password, the user signs in
+
+76
+00:06:41.835 --> 00:06:42.377
+again.
+
+77
+00:06:43.200 --> 00:06:47.065
+A regular user can open the dashboard and
+plan a trip.
+
+78
+00:06:47.065 --> 00:06:51.896
+The administrator’s account, permissions,
+backup and audit pages are
+
+79
+00:06:51.896 --> 00:06:52.793
+restricted.
+
+80
+00:06:54.733 --> 00:06:59.724
+From the dashboard map, select the public
+market intersection and the
+
+81
+00:06:59.724 --> 00:07:01.130
+CitiHardware site.
+
+82
+00:07:01.130 --> 00:07:04.925
+Switch between the street map and
+satellite imagery.
+
+83
+00:07:04.925 --> 00:07:07.245
+The map tiles use the internet.
+
+84
+00:07:07.245 --> 00:07:09.775
+Open the account menu to sign out.
+
+85
+00:07:10.567 --> 00:07:14.999
+A signed-in user can also change their
+password in Settings.
+
+86
+00:07:14.999 --> 00:07:19.932
+Enter the current password, satisfy the
+strength rules and confirm.
+
+87
+00:07:19.932 --> 00:07:22.934
+The session stays open after the change.
+
+88
+00:07:23.767 --> 00:07:28.264
+Find the demonstration account, edit its
+name and deactivate it.
+
+89
+00:07:28.264 --> 00:07:33.580
+Review its details, approve access again,
+then remove the disposable account
+
+90
+00:07:33.580 --> 00:07:35.829
+after confirming the selection.
+
+91
+00:07:38.267 --> 00:07:43.366
+On Role and Access Control, change a
+regular-user permission and save it.
+
+92
+00:07:43.366 --> 00:07:48.329
+The administrator can review the matrix
+and restore the previous grant.
+
+93
+00:07:49.167 --> 00:07:53.671
+The desktop notification opens the exact
+event that produced it.
+
+94
+00:07:53.671 --> 00:07:59.200
+Inspect the actor, role, action, affected
+module and timestamp in the read-only
+
+95
+00:07:59.200 --> 00:07:59.814
+ledger.
+
+96
+00:08:01.867 --> 00:08:06.850
+Search the ledger for a login and select
+an event to inspect who acted, when it
+
+97
+00:08:06.850 --> 00:08:09.680
+happened, and what the application
+recorded.
+
+98
+00:08:10.467 --> 00:08:12.894
+Create a portable backup bundle.
+
+99
+00:08:12.894 --> 00:08:17.249
+Verify the restore in an isolated location
+before using it.
+
+100
+00:08:17.249 --> 00:08:20.319
+Download the bundle from the backup list.
+
+101
+00:08:35.467 --> 00:08:40.259
+On a disposable desktop installation,
+choose Restore and restart.
+
+102
+00:08:40.259 --> 00:08:44.980
+SmartFlow starts a new local worker using
+the restored database.
+
+103
+00:08:44.980 --> 00:08:48.914
+Sign in again and open the restored
+scenario library.
+
+104
+00:08:52.367 --> 00:08:54.329
+Save a display preference.
+
+105
+00:08:54.329 --> 00:08:59.166
+Then compare a proposed road network
+against the installed version.
+
+106
+00:08:59.166 --> 00:09:03.162
+Its geometry and validation issues appear
+side by side.
+
+107
+00:09:03.162 --> 00:09:07.788
+The administrator also configures the
+account email sender here.
+
+108
+00:09:16.367 --> 00:09:21.327
+The Help Center explains how to run a
+scenario, interpret metrics and work
+
+109
+00:09:21.327 --> 00:09:23.089
+through common questions.
+
+110
+00:09:23.089 --> 00:09:26.939
+This is the reference available inside
+SmartFlow Desktop.
