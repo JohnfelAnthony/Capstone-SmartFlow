@@ -11,7 +11,7 @@ Prepared October 8, 2026, Asia/Singapore. Companion to the separate manuscript/c
 
 ## 1. How to use this guide
 
-The reference manuscript is the 74-page `FINAL_SIGURO_CHAPTER1_AND_2.docx.pdf`. Page numbers below are **PDF positions including the cover**, not the manuscript's printed page numbers. The root copy and archived revised copy have identical content.
+The reference manuscript is the 74-page revised Chapters 1 and 2 in the team's research archive. Page numbers below are PDF positions counting the cover. The [project history](../../PROJECT_HISTORY_AND_MIGRATION.md#9-manuscript-source-records) records the source hash.
 
 Use three labels while revising:
 
@@ -1068,6 +1068,6 @@ Use these source locations when preparing the final figures and supporting text.
 | Scenario editing and browser preferences | [scenarios page](C:/Users/jhepo/Desktop/trapik2/SmartFlow/src/components/scenarios-page.tsx), [native controls](C:/Users/jhepo/Desktop/trapik2/SmartFlow/src/components/native-scenario-controls.tsx), [preferences](C:/Users/jhepo/Desktop/trapik2/SmartFlow/src/lib/preferences.ts), [appearance](C:/Users/jhepo/Desktop/trapik2/SmartFlow/src/lib/appearance.ts) |
 | Separate provisional video observation workflow | [Field Observer core](C:/Users/jhepo/Desktop/trapik2/SmartFlow/tools/field_observer/field_observer/core.py), [README](C:/Users/jhepo/Desktop/trapik2/SmartFlow/tools/field_observer/README.md) |
 
-Research/process sources: [reference manuscript](C:/Users/jhepo/Desktop/trapik2/SmartFlow/FINAL_SIGURO_CHAPTER1_AND_2.docx.pdf), [research method](C:/Users/jhepo/Desktop/trapik2/SmartFlow/docs/RESEARCH_METHOD.md), [field recording protocol](C:/Users/jhepo/Desktop/trapik2/SmartFlow/docs/FIELD_RECORDING_PROTOCOL.md), [observation integration plan](C:/Users/jhepo/Desktop/trapik2/SmartFlow/docs/FIELD_DATA_SMARTFLOW_INTEGRATION.md), [video tool plan](C:/Users/jhepo/Desktop/trapik2/SmartFlow/docs/VIDEO_OBSERVATION_TOOL_PLAN.md), [research workspace](C:/Users/jhepo/Desktop/trapik2/SmartFlow/docs/RESEARCH_WORKSPACE.md), [architecture](C:/Users/jhepo/Desktop/trapik2/SmartFlow/docs/ARCHITECTURE_AND_PLAN.md), [dated progress](C:/Users/jhepo/Desktop/trapik2/SmartFlow/docs/PROGRESS_AND_HANDOFF.md), and the [separate October 8 assessment](C:/Users/jhepo/Desktop/trapik2/SmartFlow/docs/reviews/MANUSCRIPT_CODEBASE_REVIEW_2026-10-08.md). Their implementation proposals are not proof of completion.
+Research/process sources: [reference manuscript record](../../PROJECT_HISTORY_AND_MIGRATION.md#9-manuscript-source-records), [research method](../RESEARCH_METHOD.md), [field recording protocol](../FIELD_RECORDING_PROTOCOL.md), [observation integration plan](../FIELD_DATA_SMARTFLOW_INTEGRATION.md), [video tool plan](../VIDEO_OBSERVATION_TOOL_PLAN.md), [research workspace](../RESEARCH_WORKSPACE.md), [architecture](../ARCHITECTURE_AND_PLAN.md), [dated progress](../PROGRESS_AND_HANDOFF.md), and the [separate October 8 assessment](MANUSCRIPT_CODEBASE_REVIEW_2026-10-08.md). Their implementation proposals are not proof of completion.
 
 Diagram notation references: [Mermaid ER syntax](https://mermaid.js.org/syntax/entityRelationshipDiagram.html) and [flowchart syntax](https://mermaid.js.org/syntax/flowchart.html). These support the editable drawing format, not SmartFlow's research claims.

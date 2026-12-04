@@ -38,7 +38,7 @@ The owner previously estimated approximately 35 days remaining. Reconfirm the ac
 2. This document's **sections 1–4 and 11**, then [project overview](docs/PROJECT_OVERVIEW.md). This is the initial context pack; it does not require reading every document or the whole repository.
 3. Select the relevant delivery slice. Use section 11 to read its actual source, adjacent contracts and tests. Read sections 5–9 for the relevant backlog/acceptance details.
 4. Consult [architecture and plan](docs/ARCHITECTURE_AND_PLAN.md) for decisions and release gates, and [progress](docs/PROGRESS_AND_HANDOFF.md) for the earlier `native-3` evidence. Read the pertinent sections rather than treating both as mandatory full startup reads.
-5. Consult [project history and chapter archive](PROJECT_HISTORY_AND_MIGRATION.md), **sections 1–9**, for both codebases and chapter changes. Its full-manuscript appendices and copied PDFs are reference material for exact wording/figures, not routine coding context.
+5. Consult [project history](PROJECT_HISTORY_AND_MIGRATION.md) for both codebases and chapter changes. Use the team's research archive when you need an exact manuscript passage or figure.
 6. Resolve disagreement using current source and fresh verification for software facts; use the revised manuscript and explicit owner decisions for requirements. All these resources are inside SmartFlow; starting a new chat here does not require the parent Trapik2 workspace.
 
 Both archived manuscripts still describe SUMO/TraCI. Preserve those originals. Later manuscript revisions should explain the chosen native engine and its limitations. The parent Trapik2/Dash application is historical context, not the specification for the new React workflow.
@@ -687,7 +687,7 @@ Test files in this table are under `tests/`. Add meaningful coverage where the e
 
 ### 11.5 What to defer reading, and what must stay local
 
-- Do not start by reading `node_modules`, `.venv`, `dist`, generated logs/models/recordings, every skill copy or both full manuscript appendices. Inspect a generated artifact only when it is relevant evidence.
+- Inspect dependency directories, generated artifacts, or archived manuscripts only when the work requires them.
 - `simulation/engine.py`, `simulation/sumo_engine.py`, `simulation/sumo_config.py`, `simulation/sumo_state.py`, `services/simulation_service.py` and `sumo/` were archived and removed during the October cleanup. Consult the [cleanup result](docs/reviews/SUMO_DASH_CLEANUP_RESULT_2026-10-09.md) and recovery manifest for history. `services/simulation_flow.py` remains part of the active runtime despite its older-looking name.
 - The copied source PDFs and all current context links are inside SmartFlow. The archive is sufficient for orientation to Trapik2; detailed investigation of an old implementation could still require the old source later. That is not necessary to resume the present six areas.
 - `.agents/skills/shadcn/SKILL.md` exists within SmartFlow. Use the applicable local copy rather than depending on the parent workspace's copy; do not read all skill folders as project requirements.
