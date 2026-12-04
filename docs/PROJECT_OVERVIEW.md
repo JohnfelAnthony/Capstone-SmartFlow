@@ -25,7 +25,7 @@ The intended contribution is a reproducible way to compare traffic scenarios. Th
 
 ## Research basis and dates
 
-The review covered the original `SMARTFLOW_CHAP1_AND 2.docx.pdf` and revised `FINAL_SIGURO_CHAPTER1_AND_2.docx.pdf`. Exact copies now live in `docs/research_sources/` so they remain available after relocating SmartFlow. The [project history and chapter archive](../PROJECT_HISTORY_AND_MIGRATION.md) includes the comparison, dates, source hashes and complete extracted text of both manuscripts. Their parent-folder originals remain unchanged. The revised manuscript is the research basis where it differs from the original. Later explicit project decisions govern the software direction and need to be reflected in the eventual manuscript revision.
+The review covered the original and revised Chapters 1 and 2. The [project history](../PROJECT_HISTORY_AND_MIGRATION.md) records the comparison, dates, and source hashes. The manuscript files are kept in the team's research archive. The revised manuscript is the research basis where it differs from the original. Later project decisions govern the software direction and inform the eventual manuscript revision.
 
 The manuscript cover date, filesystem modification date, OSM retrieval date, experiment date and documentation review date describe different events. They must not be treated as interchangeable evidence of freshness. This set records the documentation review date and the map retrieval timestamp; new field observations and experimental results must record their own collection/run dates.
 

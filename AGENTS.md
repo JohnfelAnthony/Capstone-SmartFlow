@@ -9,7 +9,7 @@ This folder is the independent SmartFlow repository. Work from this root, even i
 3. [Project overview](docs/PROJECT_OVERVIEW.md): capstone purpose, revised-chapter requirements and research limits.
 4. Read the relevant source, API types and tests for the requested task. Follow its callers and consumers; do not read the entire repository indiscriminately.
 
-Consult handoff sections 5–9 for the historical 31-task backlog, contracts and acceptance criteria; reconcile each task with subsequent progress before treating it as unfinished. Consult [architecture](docs/ARCHITECTURE_AND_PLAN.md) for current boundaries and dated design decisions. The [history archive](PROJECT_HISTORY_AND_MIGRATION.md) sections 1–9 explain both codebases and manuscript changes; its long appendices and PDFs are reference material to read only when the task requires their exact wording or figures.
+Consult handoff sections 5–9 for the historical 31-task backlog, contracts and acceptance criteria. Reconcile each task with subsequent progress before treating it as unfinished. Consult [architecture](docs/ARCHITECTURE_AND_PLAN.md) for current boundaries and dated decisions. The [project history](PROJECT_HISTORY_AND_MIGRATION.md) explains both codebases and records the archived manuscript versions.
 
 The latest source and fresh verification establish current software behavior. Older test results and the September interruption describe their own checkpoints. Do not assume `dist/`, running servers or model files match current source. Reproduce a suspected failure before treating an old repair item as a current defect.
 

@@ -6,7 +6,6 @@ an empty target directory; leave it in place for inspecting the evidence.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import os
 import shutil
 import subprocess
@@ -20,7 +19,7 @@ ROOT_FILES = (
     "AGENTS.md", "README.md", "IMPLEMENTATION_HANDOFF.md", "PROJECT_HISTORY_AND_MIGRATION.md",
     "auth.py", "config.py", "database.py", "run_api.py", "components.json", "eslint.config.js",
     "index.html", "package.json", "package-lock.json", "requirements.txt", "requirements-dev.txt",
-    "tsconfig.json", "tsconfig.app.json", "tsconfig.node.json", "vite.config.ts",
+    "tsconfig.json", "tsconfig.app.json", "tsconfig.node.json", "vite.config.ts", ".env.example",
 )
 
 
@@ -30,18 +29,17 @@ def copy_source(target: Path) -> None:
     if target == ROOT or ROOT.is_relative_to(target):
         raise ValueError("Target must be a separate empty directory.")
     target.mkdir(parents=True)
-    ignore = shutil.ignore_patterns("__pycache__", "*.pyc", "generated", "node_modules", ".venv", ".cache", "dist")
+    ignore = shutil.ignore_patterns(
+        "__pycache__", "*.pyc", "generated", "node_modules", ".venv", ".venv-*", ".cache", ".pytest_cache", "dist",
+        "research_sources", "*.docx", "*.docx.pdf",
+    )
     for directory in SOURCE_DIRS:
         shutil.copytree(ROOT / directory, target / directory, ignore=ignore)
     shutil.copy2(ROOT / "Start Field Observer.cmd", target / "Start Field Observer.cmd")
     for filename in ROOT_FILES:
         shutil.copy2(ROOT / filename, target / filename)
-    shutil.copytree(ROOT / "data" / "networks", target / "data" / "networks")
-    shutil.copytree(ROOT / "data" / "scenarios", target / "data" / "scenarios")
-    for manuscript in (ROOT / "docs" / "research_sources").glob("*.pdf"):
-        copied = target / "docs" / "research_sources" / manuscript.name
-        if hashlib.sha256(manuscript.read_bytes()).digest() != hashlib.sha256(copied.read_bytes()).digest():
-            raise RuntimeError(f"Manuscript copy did not match: {manuscript.name}")
+    for directory in ("networks", "scenarios", "sites"):
+        shutil.copytree(ROOT / "data" / directory, target / "data" / directory)
 
 
 def run(command: list[str], cwd: Path, env: dict[str, str]) -> None:

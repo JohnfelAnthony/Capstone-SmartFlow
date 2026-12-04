@@ -704,7 +704,7 @@ An isolated in-memory execution of current `database.py` `SCHEMA_SQL` confirms *
 
 Documentation checks passed for all nine changed files: **135 local file links** resolve, code fences are balanced (including 12 Mermaid blocks), and all **163 dictionary columns** match source names, SQL types, explicit nullability and defaults. Source checks confirm the rendering limits and removed legacy paths. The history archive, two dated result records and both manuscript PDFs match Git HEAD; `git diff --check` passes. Evidence: ignored `tmp/docs-refresh-20261023/verification.json`. These are documentation checks, not Mermaid rendering or renewed application acceptance.
 
-**October 21 — adviser/panel progress report:** [SMARTFLOW_PROGRESS_REPORT_2026-10-21.docx](reports/SMARTFLOW_PROGRESS_REPORT_2026-10-21.docx) reviews source revision `30da696` and documented milestones through October 12. It reports **101 frontend tests in eight suites** and **API compilation** passing on October 21. It explicitly does not rerun all backend or browser acceptance. The report distinguishes the integrated software prototype from unfinished field collection/audit, conversion, model fidelity, calibration/validation and final comparative experiments. Its proposed schedule depends on adviser confirmation; it does not establish completed fieldwork or a confirmed October 27 deadline.
+**October 21 — adviser/panel progress report:** The report in the team's research archive reviews source revision `30da696` and documented milestones through October 12. It records **101 frontend tests in eight suites** and **API compilation** passing on October 21. It distinguishes the integrated software prototype from unfinished field collection, model fidelity, calibration, validation, and comparative experiments.
 
 **October 12 — interactive 2D map polish:** the map now uses the full dashboard width with run/settings/replay controls below it. A compact toolbar provides junction/network/follow focus, layers, an optional inspector and fullscreen. Selection opens the inspector; closing it restores keyboard focus to its toggle. Road edging, restrained illustrative context, six vehicle silhouettes including green Tagum tricycles, readable minimap labels, hover details, metric scale and collision-aware canvas labels improve readability. Desktop map height is 540 px; narrow layouts stack the inspector below it.
 
@@ -756,7 +756,7 @@ An isolated database and API/production-preview ports **18005/15178** verified p
 
 These are software and synthetic-workflow checks. The workspace implements manual baseline-fit review, not automatic parameter optimization or field certification. It does not integrate the field observer or change the study's unresolved site/calibration requirements. Original database, manuscripts and pre-existing field-observer work are preserved. See [workspace usage](RESEARCH_WORKSPACE.md).
 
-Navigation: [Start here](../README.md) · [Purpose and scope](PROJECT_OVERVIEW.md) · [Architecture and plan](ARCHITECTURE_AND_PLAN.md) · [History and full chapter archive](../PROJECT_HISTORY_AND_MIGRATION.md)
+Navigation: [Start here](../README.md) · [Purpose and scope](PROJECT_OVERVIEW.md) · [Architecture and plan](ARCHITECTURE_AND_PLAN.md) · [Project history](../PROJECT_HISTORY_AND_MIGRATION.md)
 
 ## Current checkpoint
 
@@ -982,9 +982,9 @@ Use [README](../README.md) for commands. Tests should use temporary databases. E
 
 Preserve source and uncommitted/untracked changes, this folder's own `.git`, `data/networks/tagum_osm.json`, `data/networks/tagum_network.json`, scenario inputs and required database/models/recordings/reports. Git ignores several research-artifact locations; a fresh clone is not a complete data backup. Recreate `.venv` and Node dependencies at the destination.
 
-Earlier SUMO or native smoke artifacts may be incompatible with `native-3`. Use the engine/network/model compatibility checks; do not bypass them based on familiar filenames. `data/native-verification.db` and smoke outputs are development evidence, not the canonical research dataset.
+Earlier SUMO or native smoke artifacts may be incompatible with `native-3`. Use the engine/network/model compatibility checks. The verification database and smoke outputs were development evidence and are kept outside the public source tree.
 
-The [history and migration record](../PROJECT_HISTORY_AND_MIGRATION.md) contains a detailed move checklist, both codebases' inspected progress, every page of both manuscript text extracts, and links/hashes for exact PDFs in `docs/research_sources/`. It does not copy the entire old source or all its generated artifacts. Neither folder was moved and the parent project was not modified.
+The [history and migration record](../PROJECT_HISTORY_AND_MIGRATION.md) contains a move checklist, progress across both codebases, and document hashes for the manuscripts retained in the team's research archive.
 
 ## Documentation maintenance and cleanup record
 
